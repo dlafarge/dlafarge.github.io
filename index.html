@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020804" />
+  <title>Mission K-01</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="terminal-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AGENCE DES OPÉRATIONS SPÉCIALES</p>
+        <p class="connection-line">&gt; Connexion sécurisée établie...</p>
+        <p class="connection-line">&gt; Agent identifié : <strong>J-M</strong></p>
+      </div>
+      <div class="status-chip">OMEGA</div>
+    </header>
+
+    <section class="mission-card">
+      <div>
+        <p class="section-label">DOSSIER CLASSIFIÉ</p>
+        <h1>MISSION K-01</h1>
+        <p class="status-line">STATUT : <span>ACCÈS AUTORISÉ</span></p>
+      </div>
+
+      <div class="access-meter" aria-label="Niveau d'autorisation maximal">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <nav class="menu-panel" aria-label="Menu principal">
+        <div class="panel-title">MENU PRINCIPAL</div>
+        <button class="menu-item active" data-target="briefing">
+          <span class="icon">▶</span>
+          <span>BRIEFING VIDÉO</span>
+        </button>
+        <button class="menu-item" data-target="dossier">
+          <span class="icon">▤</span>
+          <span>DOSSIER DE MISSION</span>
+        </button>
+        <button class="menu-item" data-target="gang">
+          <span class="icon">♟</span>
+          <span>MEMBRES DU GANG</span>
+        </button>
+        <button class="menu-item" data-target="status">
+          <span class="icon">▥</span>
+          <span>STATUT MISSION</span>
+        </button>
+      </nav>
+
+      <section class="message-panel" id="content-panel">
+        <div class="panel-title">MESSAGE PRIORITAIRE</div>
+
+        <div class="terminal-content active" data-content="briefing">
+          <p>Agent J-M,</p>
+          <p>
+            Votre mission vous a été confiée pour une raison simple :
+            vous êtes le seul agent capable d’intégrer cette organisation
+            sans éveiller les soupçons.
+          </p>
+          <p>
+            Un nouveau gang spécialisé dans les courses clandestines a été
+            identifié. Votre objectif sera de participer à leur prochaine
+            épreuve, de remporter la victoire et de gagner la confiance de leur leader.
+          </p>
+          <p class="highlight">La réussite de l’opération dépend de vous.</p>
+          <button class="terminal-action" id="launch-briefing">LANCER LE BRIEFING</button>
+        </div>
+
+        <div class="terminal-content" data-content="dossier">
+          <p>Le dossier de mission est prêt. Consultez les informations ci-dessous :</p>
+          <figure class="dossier-card">
+            <img src="Dossier_Mission.png" alt="Couverture du dossier de mission" />
+            <figcaption>Fichier : Dossier_Mission.png</figcaption>
+          </figure>
+          <a class="download-link" href="Dossier_Mission.png" download="Dossier_Mission.png">Télécharger le dossier</a>
+        </div>
+
+        <div class="terminal-content" data-content="gang">
+          <p>La liste des suspects est en cours de déchiffrement.</p>
+          <p class="highlight">Plusieurs profils ont déjà été identifiés.</p>
+
+          <div class="gang-list">
+            <article class="member-card">
+              <h3>Morgane « La Fata »</h3>
+              <p class="member-role">Leader redoutable</p>
+              <p>La figure de proue du gang. Redoutable sur la route comme en dehors, elle inspire autant la peur que le respect.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Julien « Zéro »</h3>
+              <p class="member-role">Lieutenant proche de Morgane</p>
+              <p>Accompagnant constant de Morgane, il est connu dans le milieu sous le nom de « Zéro ». Son profil reste mystérieux, mais il pourrait être une porte d’entrée vers la leader.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Kiki</h3>
+              <p class="member-role">Fondatrice des Lafarginos</p>
+              <p>Mère de Morgane et ancienne figure centrale du groupe, Kiki conserve encore une immense influence malgré son retrait du commandement.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Sacha</h3>
+              <p class="member-role">Nouvelle recrue</p>
+              <p>Parmi les plus récents arrivants, il est surtout connu pour son agressivité lors des courses et sa présence constante à côté d’Eliott.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Eliott</h3>
+              <p class="member-role">Nouvelle recrue</p>
+              <p>Très proche de Sacha, Eliott est également reconnu pour son comportement particulièrement violent lors des épreuves de vitesse.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="terminal-content" data-content="status">
+          <p>Mission en attente d’exécution.</p>
+          <p>Date opérationnelle : <strong>06 SEPTEMBRE</strong></p>
+          <p class="highlight">Niveau de préparation : 72%</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer-bar">
+      <span>NIVEAU DE SÉCURITÉ : OMEGA</span>
+      <span>SESSION : K-01-JM-6F7A</span>
+    </footer>
+  </main>
+
+  <div class="modal" id="briefing-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fermer">×</button>
+      <p class="section-label">TRANSMISSION SÉCURISÉE</p>
+      <h2 id="modal-title">BRIEFING VIDÉO</h2>
+      <div class="video-player-wrapper">
+        <video class="video-player" controls preload="metadata">
+          <source src="Briefing.mp4" type="video/mp4" />
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
