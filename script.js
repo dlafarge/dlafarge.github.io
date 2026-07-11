@@ -3,6 +3,24 @@ const contents = document.querySelectorAll('.terminal-content');
 const modal = document.getElementById('briefing-modal');
 const launchButton = document.getElementById('launch-briefing');
 const closeTargets = document.querySelectorAll('[data-close-modal]');
+const bootOverlay = document.getElementById('boot-overlay');
+const bootConnectButton = document.getElementById('boot-connect');
+
+function launchBootSequence() {
+  bootConnectButton?.setAttribute('disabled', 'true');
+  bootOverlay?.classList.add('boot-started');
+
+  setTimeout(() => {
+    document.body.classList.add('boot-complete');
+    bootOverlay?.classList.add('is-fading');
+  }, 3200);
+
+  setTimeout(() => {
+    bootOverlay?.remove();
+  }, 4200);
+}
+
+bootConnectButton?.addEventListener('click', launchBootSequence);
 
 menuItems.forEach((item) => {
   item.addEventListener('click', () => {

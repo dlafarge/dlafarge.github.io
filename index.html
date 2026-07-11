@@ -8,6 +8,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="boot-overlay" id="boot-overlay" aria-hidden="false">
+    <div class="boot-core">
+      <p class="boot-label">INITIALISATION SÉCURISÉE</p>
+      <h2 class="boot-agent">AGENT J-M</h2>
+      <button class="boot-connect" id="boot-connect" type="button">SE CONNECTER</button>
+      <div class="boot-lines" id="boot-lines">
+        <span>&gt; AUTHENTIFICATION EN COURS...</span>
+        <span>&gt; SYNCHRONISATION DES RÉSEAUX...</span>
+        <span>&gt; ACCÈS TERMINAL OMEGA...</span>
+      </div>
+      <div class="boot-progress" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
   <div class="scanlines" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
 
