@@ -2,176 +2,168 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#7d1a20" />
-  <title>Joyeux Noël</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f5a43' d='M16 2 26 15h-5l7 11H4l7-11H6z'/%3E%3Cpath fill='%23704525' d='M14 26h4v4h-4z'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
-  <!-- Noms de fichiers différents de ceux de K-01, pour ne jamais retomber sur son cache. -->
-  <link rel="stylesheet" href="k02.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020804" />
+  <title>Mission K-01</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-scene="card">
-
-  <main class="card-scene" id="card-scene">
-    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
-
-    <div class="card" id="card">
-      <div class="card-inside" id="card-inside" tabindex="-1">
-        <p class="wish" id="wish"></p>
-        <div class="final-word" id="final-word" hidden>
-          <p>Papa,</p>
-          <p>Tu l'auras compris, on t'offre une super journée à passer entre hommes, avec ton fils adoré et ton gendre tout aussi adoré.</p>
-          <p>On s'occupe de tout, toi t'as juste à venir.</p>
-          <p>Joyeux Noël. On t'aime.</p>
-          <p class="signature">Dylan, Morgane et Julien</p>
-        </div>
+<body>
+  <div class="boot-overlay" id="boot-overlay" aria-hidden="false">
+    <div class="boot-core">
+      <p class="boot-label">INITIALISATION SÉCURISÉE</p>
+      <h2 class="boot-agent">AGENT J-M</h2>
+      <button class="boot-connect" id="boot-connect" type="button">SE CONNECTER</button>
+      <div class="boot-lines" id="boot-lines">
+        <span>&gt; AUTHENTIFICATION EN COURS...</span>
+        <span>&gt; SYNCHRONISATION DES RÉSEAUX...</span>
+        <span>&gt; ACCÈS TERMINAL OMEGA...</span>
       </div>
-
-      <button class="card-cover" id="card-cover" type="button" aria-label="Joyeux Noël Papa. Ouvrir la carte">
-        <svg viewBox="0 0 340 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#14304f" />
-              <stop offset="1" stop-color="#5f8fa8" />
-            </linearGradient>
-            <symbol id="fir" viewBox="0 0 80 130" overflow="visible">
-              <path fill="#5b3a22" d="M35 112h10v18H35z" />
-              <path fill="#174a39" d="M40 50 76 116H4z" />
-              <path fill="#1d5a45" d="M40 26 68 84H12z" />
-              <path fill="#246a52" d="M40 0 60 50H20z" />
-              <path fill="#f4f8fb" d="M40 0 51 28q-6-5-11 1-5-6-11-1zM20 67l8-16q7 9 12 1 6 8 12-1l8 16q-9-7-14 0-6-6-12 1-6-7-14-1z" />
-            </symbol>
-          </defs>
-          <rect width="340" height="480" fill="url(#sky)" />
-          <circle cx="272" cy="208" r="24" fill="#fbeec2" />
-          <g fill="#fff">
-            <circle cx="38" cy="40" r="1.6" /><circle cx="92" cy="196" r="1.4" /><circle cx="306" cy="52" r="1.8" />
-            <circle cx="170" cy="28" r="1.3" /><circle cx="30" cy="220" r="1.7" /><circle cx="196" cy="222" r="1.4" />
-            <circle cx="318" cy="150" r="1.4" /><circle cx="22" cy="126" r="1.3" />
-          </g>
-          <path fill="#a9c6d6" d="M0 330 70 268l46 38 62-62 70 66 40-28 52 44v144H0z" />
-          <path fill="#dbe8ef" d="M0 360q90-46 180-12t160-16v148H0z" />
-          <use href="#fir" x="6" y="268" width="62" height="101" />
-          <use href="#fir" x="282" y="258" width="60" height="98" />
-          <g>
-            <path fill="#6d3b28" d="M136 338h92v56h-92z" />
-            <path fill="#4f2a1d" d="M200 296h15v30h-15z" />
-            <path fill="#f7fafc" d="M182 288l66 54h-20l-46-36-46 36h-20z" />
-            <path fill="#7f4730" d="M182 306l44 34h-88z" />
-            <path fill="#ffd36b" d="M148 352h20v20h-20zM196 352h20v20h-20z" />
-            <path stroke="#4f2a1d" stroke-width="2" d="M158 352v20M148 362h20M206 352v20M196 362h20" />
-            <path fill="#9d2127" d="M174 362h16v32h-16z" />
-          </g>
-          <path fill="#f7fafc" d="M0 398q80-24 176-6t164-14v102H0z" />
-          <use href="#fir" x="28" y="300" width="92" height="150" />
-          <use href="#fir" x="246" y="314" width="78" height="127" />
-        </svg>
-        <span class="cover-title"><span>Joyeux Noël</span><span class="cover-name">Papa</span></span>
-      </button>
+      <div class="boot-progress" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
     </div>
+  </div>
 
-    <p class="card-hint" id="card-hint">Touche la carte pour l'ouvrir</p>
-    <button class="card-link" id="to-order" type="button" hidden>Revoir l'ordre de mission</button>
-  </main>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
 
-  <main class="terminal" id="terminal" hidden>
-    <section class="boot" id="boot" hidden></section>
-
-    <section class="call" id="call" hidden>
-      <div class="caller">
-        <p id="call-status" role="status">Appel entrant</p>
-        <h2 id="call-name" tabindex="-1">Numéro masqué</h2>
-        <p id="call-note"></p>
+  <main class="terminal-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AGENCE DES OPÉRATIONS SPÉCIALES</p>
+        <p class="connection-line">&gt; Connexion sécurisée établie...</p>
+        <p class="connection-line">&gt; Agent identifié : <strong>J-M</strong></p>
       </div>
-      <div class="call-buttons" id="call-buttons">
-        <button class="refuse" id="refuse" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg><span id="refuse-label">Refuser</span></button>
-        <button class="answer" id="answer" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1z"/></svg><span>Répondre</span></button>
+      <div class="status-chip">OMEGA</div>
+    </header>
+
+    <section class="mission-card">
+      <div>
+        <p class="section-label">DOSSIER CLASSIFIÉ</p>
+        <h1>MISSION K-01</h1>
+        <p class="status-line">STATUT : <span>ACCÈS AUTORISÉ</span></p>
+      </div>
+
+      <div class="access-meter" aria-label="Niveau d'autorisation maximal">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
     </section>
 
-    <section class="transmission" id="transmission" hidden>
-      <p class="on-air">En ligne avec l'agence</p>
-      <div id="transmission-lines"></div>
-      <button class="action" id="open-order" type="button" hidden>Ouvrir l'ordre de mission</button>
-    </section>
+    <section class="content-grid">
+      <nav class="menu-panel" aria-label="Menu principal">
+        <div class="panel-title">MENU PRINCIPAL</div>
+        <button class="menu-item active" data-target="briefing">
+          <span class="icon">▶</span>
+          <span>BRIEFING VIDÉO</span>
+        </button>
+        <button class="menu-item" data-target="dossier">
+          <span class="icon">▤</span>
+          <span>DOSSIER DE MISSION</span>
+        </button>
+        <button class="menu-item" data-target="gang">
+          <span class="icon">♟</span>
+          <span>MEMBRES DU GANG</span>
+        </button>
+        <button class="menu-item" data-target="status">
+          <span class="icon">▥</span>
+          <span>STATUT MISSION</span>
+        </button>
+      </nav>
 
-    <article class="order" id="order" hidden>
-      <header>
-        <p>Agence des opérations spéciales</p>
-        <h1 id="order-title" tabindex="-1">Mission K-02</h1>
-        <p class="codename">« Entre hommes »</p>
-      </header>
+      <section class="message-panel" id="content-panel">
+        <div class="panel-title">MESSAGE PRIORITAIRE</div>
 
-      <div class="countdown" id="countdown" hidden>
-        <p id="countdown-label">Début de la mission dans</p>
-        <div class="digits" id="digits" role="timer">
-          <div><b id="d">0</b><span>jours</span></div>
-          <div><b id="h">00</b><span>heures</span></div>
-          <div><b id="m">00</b><span>min</span></div>
-          <div><b id="s">00</b><span>sec</span></div>
+        <div class="terminal-content active" data-content="briefing">
+          <p>Agent J-M,</p>
+          <p>
+            Votre mission vous a été confiée pour une raison simple :
+            vous êtes le seul agent capable d’intégrer cette organisation
+            sans éveiller les soupçons.
+          </p>
+          <p>
+            Un nouveau gang spécialisé dans les courses clandestines a été
+            identifié. Votre objectif sera de participer à leur prochaine
+            épreuve, de remporter la victoire et de gagner la confiance de leur leader.
+          </p>
+          <p class="highlight">La réussite de l’opération dépend de vous.</p>
+          <button class="terminal-action" id="launch-briefing">LANCER LE BRIEFING</button>
         </div>
-        <a class="action quiet" id="calendar" href="mission-k02.ics">Ajouter à mon calendrier</a>
-      </div>
 
-      <dl>
-        <div>
-          <dt>Date</dt>
-          <dd class="date">Samedi 9 janvier 2027</dd>
+        <div class="terminal-content" data-content="dossier">
+          <p>Le dossier de mission est prêt. Consultez les informations ci-dessous :</p>
+          <figure class="dossier-card">
+            <img src="Dossier_Mission.png" alt="Couverture du dossier de mission" />
+            <figcaption>Fichier : Dossier_Mission.png</figcaption>
+          </figure>
+          <a class="download-link" href="Dossier_Mission.png" download="Dossier_Mission.png">Télécharger le dossier</a>
         </div>
-        <div>
-          <dt>Équipe</dt>
-          <dd>
-            <ul>
-              <li><strong>Agent J-M</strong>, vous-même</li>
-              <li><strong>Agent D</strong>, agent de liaison</li>
-              <li><strong>Julien « Zéro »</strong>, ancien suspect, désormais de notre côté. En principe.</li>
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt>Objectifs</dt>
-          <dd>
-            Plusieurs activités.
-            <button class="redacted" id="redacted" type="button" aria-label="Classé secret. Tenter de lire">
-              <i></i><i></i><i></i><span>Classé secret</span>
-            </button>
-            <span class="caught" id="caught" role="status"></span>
-          </dd>
-        </div>
-        <div>
-          <dt>Aptitudes requises</dt>
-          <dd>Un corps en état de marche et un cerveau allumé. Les deux seront sollicités, parfois en même temps.</dd>
-        </div>
-        <div>
-          <dt>Consignes</dt>
-          <dd>Bloquez la journée. Le reste vous sera communiqué en temps voulu. Inutile d'interroger vos proches, ils ont été briefés.</dd>
-        </div>
-      </dl>
 
-      <section class="signature-box" aria-labelledby="signature-title">
-        <h2 id="signature-title">Signature de l'agent</h2>
-        <div class="pad" id="pad">
-          <canvas id="signature" aria-label="Zone de signature"></canvas>
-          <img id="signed" alt="Votre signature" hidden />
-          <p class="pad-hint" id="pad-hint">Signez ici avec le doigt</p>
-          <p class="stamp" id="stamp" hidden>Agent réactivé</p>
+        <div class="terminal-content" data-content="gang">
+          <p>La liste des suspects est en cours de déchiffrement.</p>
+          <p class="highlight">Plusieurs profils ont déjà été identifiés.</p>
+
+          <div class="gang-list">
+            <article class="member-card">
+              <h3>Morgane « La Fata »</h3>
+              <p class="member-role">Leader redoutable</p>
+              <p>La figure de proue du gang. Redoutable sur la route comme en dehors, elle inspire autant la peur que le respect.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Julien « Zéro »</h3>
+              <p class="member-role">Lieutenant proche de Morgane</p>
+              <p>Accompagnant constant de Morgane, il est connu dans le milieu sous le nom de « Zéro ». Son profil reste mystérieux, mais il pourrait être une porte d’entrée vers la leader.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Kiki</h3>
+              <p class="member-role">Fondatrice des Lafarginos</p>
+              <p>Mère de Morgane et ancienne figure centrale du groupe, Kiki conserve encore une immense influence malgré son retrait du commandement.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Sacha</h3>
+              <p class="member-role">Nouvelle recrue</p>
+              <p>Parmi les plus récents arrivants, il est surtout connu pour son agressivité lors des courses et sa présence constante à côté d’Eliott.</p>
+            </article>
+
+            <article class="member-card">
+              <h3>Eliott</h3>
+              <p class="member-role">Nouvelle recrue</p>
+              <p>Très proche de Sacha, Eliott est également reconnu pour son comportement particulièrement violent lors des épreuves de vitesse.</p>
+            </article>
+          </div>
         </div>
-        <div id="sign-controls">
-          <p class="sign-note" id="sign-note" role="status"></p>
-          <button class="action" id="accept" type="button">J'accepte la mission</button>
-          <button class="action quiet" id="erase" type="button" hidden>Recommencer la signature</button>
+
+        <div class="terminal-content" data-content="status">
+          <p>Mission en attente d’exécution.</p>
+          <p>Date opérationnelle : <strong>06 SEPTEMBRE</strong></p>
+          <p class="highlight">Niveau de préparation : 72%</p>
         </div>
       </section>
-      <div class="replay" id="replay" hidden>
-        <button class="action" id="to-word" type="button">Relire le mot de Noël</button>
-        <button class="action quiet" id="restart" type="button">Revivre la transmission</button>
-      </div>
-    </article>
+    </section>
+
+    <footer class="footer-bar">
+      <span>NIVEAU DE SÉCURITÉ : OMEGA</span>
+      <span>SESSION : K-01-JM-6F7A</span>
+    </footer>
   </main>
 
-  <noscript><p class="noscript">Joyeux Noël Papa ! Active JavaScript pour ouvrir ta carte.</p></noscript>
-  <script src="k02.js"></script>
+  <div class="modal" id="briefing-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fermer">×</button>
+      <p class="section-label">TRANSMISSION SÉCURISÉE</p>
+      <h2 id="modal-title">BRIEFING VIDÉO</h2>
+      <div class="video-player-wrapper">
+        <video class="video-player" controls preload="metadata">
+          <source src="Briefing.mp4" type="video/mp4" />
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
