@@ -1,0 +1,2 @@
+# Le format iCalendar impose des fins de ligne CRLF.
+*.ics -text
