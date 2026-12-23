@@ -452,6 +452,16 @@ function submitSignature() {
 
 /* ---------- Compte à rebours ---------- */
 
+// iPhone ouvre directement le fichier .ics ; sur Android, le lien Google Agenda est plus simple.
+if (/Android/i.test(navigator.userAgent)) {
+  $('calendar').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Mission K-02 : Entre hommes',
+    dates: '20270109/20270110',
+    details: 'Un corps en état de marche et un cerveau allumé.',
+  });
+}
+
 let acceptedNow = false;
 let signatureNow = null;
 
@@ -459,6 +469,7 @@ function updateCountdown() {
   const now = Date.now();
   const reached = now >= MISSION_START;
   $('digits').hidden = reached;
+  $('calendar').hidden = reached;
   $('countdown').classList.toggle('reached', reached);
   if (reached) {
     $('countdown-label').textContent = now < MISSION_END ? "C'est aujourd'hui, Agent J-M." : 'Mission accomplie.';

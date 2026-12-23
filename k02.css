@@ -242,6 +242,7 @@ p, h1, dl, dd, ul { margin: 0; padding: 0; }
 
 .countdown { margin-bottom: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 3px; background: #04120a; }
 .countdown.reached p { font-size: 1.5rem; font-weight: 700; }
+.countdown .action { margin-top: 16px; text-align: center; text-decoration: none; }
 .digits { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
 .digits b { display: block; font-size: clamp(1.8rem, 9vw, 2.6rem); line-height: 1.1; }
 .digits span { color: var(--phosphor-dim); font-size: 0.95rem; }
