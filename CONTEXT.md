@@ -35,3 +35,7 @@ _Avoid_ : ancien site
 **Offrants** :
 Les trois personnes qui signent le cadeau : le fils, la fille et le gendre. La fille offre le cadeau mais ne participe pas à la Journée.
 _Avoid_ : équipe (réservé aux participants de la Journée)
+
+**Appel** :
+L'appel entrant fictif de l'agence, qui suit le Piratage et rappelle l'Agent J-M en service.
+_Avoid_ : briefing (celui de Mission K-01)

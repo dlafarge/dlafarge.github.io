@@ -6,6 +6,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MISSION_START = new Date('2027-01-09T00:00:00+01:00').getTime();
 const MISSION_END = new Date('2027-01-10T00:00:00+01:00').getTime();
 const STORAGE_KEY = 'k02-accepted';
+const SIGNATURE_KEY = 'k02-signature';
+const VOICE_FILES = ['appel.m4a', 'appel.mp3']; // le premier qui existe est utilisé
 
 const WISH = 'Cher Papa,\n\nen cette belle période de fêtes, nous te souhaitons beaucoup de bonheur, de repos et surt';
 const BOOT = [
@@ -15,11 +17,18 @@ const BOOT = [
   ['> Correction :'],
   ['AGENT J-M', 'loud'],
 ];
+// Affiché pendant l'appel : c'est aussi le texte à lire dans l'enregistrement.
 const TRANSMISSION = [
-  'Agent J-M,',
-  "Nous sommes désolés d'interrompre vos fêtes. Enfin, pas vraiment.",
-  "Vos états de service sur la mission K-01 n'ont échappé à personne.",
-  "L'agence a de nouveau besoin de vous.",
+  'Agent J-M.',
+  "Nous sommes désolés d'interrompre vos fêtes, mais il est temps de reprendre du service. Je vous rappelle que l'agence ne vous paie pas pour vous empiffrer de raclette...",
+  "Vos états de service sur la mission K-01 n'ont échappé à personne. Il paraît que vous êtes devenu un as du volant. Et ça tombe bien, puisque cette nouvelle compétence ne vous sera absolument pas utile pour cette nouvelle mission.",
+  "D'ailleurs, en parlant de K-01, vous souvenez-vous de Julien ? Un membre du gang que vous avez infiltré. Il se faisait appeler Zéro. Eh bien, il a totalement retourné sa veste et fait maintenant partie de nos effectifs.",
+  "Vous ferez équipe avec lui et Agent D. Je vous laisse jeter un œil à votre ordre de mission.",
+  'Prenez soin de vous.',
+];
+const CALL_BACKS = [
+  "On ne raccroche pas à l'agence.",
+  'Nous avons retiré le bouton Refuser.',
 ];
 const REFUSALS = [
   'Bien essayé, Agent J-M.',
@@ -34,6 +43,13 @@ function isAccepted() {
 }
 function rememberAccepted() {
   try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* le site marche sans */ }
+}
+
+function savedSignature() {
+  try { return localStorage.getItem(SIGNATURE_KEY); } catch { return null; }
+}
+function rememberSignature(image) {
+  try { localStorage.setItem(SIGNATURE_KEY, image); } catch { /* le site marche sans */ }
 }
 
 /* ---------- Son : tout est synthétisé, rien à télécharger ---------- */
@@ -111,10 +127,36 @@ const sound = {
     freqs.forEach((f, i) => this.tone(f, this.ctx.currentTime + i * 0.11, 0.16, 0.05, 'square', this.ctx.destination));
   },
 
+  thud() {
+    if (!this.ctx) return;
+    this.tone(85, this.ctx.currentTime, 0.3, 0.6, 'triangle', this.ctx.destination);
+    this.static(0.05);
+  },
+
   tick() {
     if (this.ctx) this.tone(1900, this.ctx.currentTime, 0.02, 0.012, 'square', this.ctx.destination);
   },
 };
+
+/* ---------- Voix de l'agence (facultative : sans fichier, le texte suffit) ---------- */
+
+const voice = new Audio();
+let voiceFile = 0;
+voice.preload = 'auto';
+voice.addEventListener('error', () => {
+  if (++voiceFile < VOICE_FILES.length) voice.src = VOICE_FILES[voiceFile];
+});
+voice.src = VOICE_FILES[0];
+
+// À appeler directement dans le toucher, sinon les téléphones bloquent la lecture.
+function startVoice() {
+  if (voiceFile >= VOICE_FILES.length) return Promise.resolve(false);
+  if (voice.readyState > 0) voice.currentTime = 0;
+  let late = false;
+  const playing = voice.play().then(() => { if (late) voice.pause(); return !late; }, () => false);
+  const timeout = new Promise((resolve) => setTimeout(() => { late = true; resolve(false); }, 3000));
+  return Promise.race([playing, timeout]);
+}
 
 /* ---------- Déroulé : chaque séquence annule la précédente ---------- */
 
@@ -158,13 +200,15 @@ function showScene(scene) {
 }
 
 function showPanel(name) {
-  for (const id of ['boot', 'transmission', 'order']) $(id).hidden = id !== name;
+  for (const id of ['boot', 'call', 'transmission', 'order']) $(id).hidden = id !== name;
   showScene('terminal');
 }
 
 function showCover() {
   currentRun++;
   sound.stopMusic();
+  voice.pause();
+  refusedCalls = 0;
   $('card').classList.remove('open', 'hacked');
   $('card-cover').disabled = false;
   $('card-hint').hidden = false;
@@ -186,7 +230,42 @@ async function openCard(wait) {
   await wait(500);
   await hack(wait);
   await boot(wait);
-  await transmit(wait);
+  await ring(wait);
+}
+
+let refusedCalls = 0;
+
+async function ring(wait) {
+  const cornered = refusedCalls >= CALL_BACKS.length;
+  $('call-status').textContent = 'Appel entrant';
+  $('call-name').textContent = refusedCalls ? 'Encore nous' : 'Numéro masqué';
+  $('call-note').textContent = refusedCalls ? CALL_BACKS[refusedCalls - 1] : '';
+  $('refuse-label').textContent = cornered ? 'Répondre' : 'Refuser';
+  $('refuse').classList.toggle('gives-up', cornered);
+  $('call-buttons').style.visibility = '';
+  showPanel('call');
+  $('call-name').focus({ preventScroll: true });
+  for (;;) {
+    sound.beep(740, 988, 740, 988, 740, 988);
+    navigator.vibrate?.([350, 150, 350]);
+    await wait(2300);
+  }
+}
+
+async function refuseCall(wait) {
+  refusedCalls++;
+  navigator.vibrate?.(0);
+  sound.beep(420, 300);
+  $('call-status').textContent = 'Appel refusé';
+  $('call-buttons').style.visibility = 'hidden';
+  await wait(1800);
+  await ring(wait);
+}
+
+function answerCall() {
+  navigator.vibrate?.(0);
+  const speaking = startVoice();
+  play(async (wait) => transmit(wait, await speaking));
 }
 
 async function hack(wait) {
@@ -220,30 +299,46 @@ async function boot(wait) {
   }
 }
 
-async function transmit(wait) {
+async function transmit(wait, speaking) {
   $('open-order').hidden = true;
   $('transmission-lines').replaceChildren();
   showPanel('transmission');
   skipTyping = false;
+  let speed = 34;
+  if (speaking && Number.isFinite(voice.duration)) {
+    // Le texte avance au rythme de la voix.
+    const letters = TRANSMISSION.join('').length;
+    speed = Math.min(110, Math.max(15, (voice.duration * 1000 - TRANSMISSION.length * 550) / letters - 4));
+  }
   for (const text of TRANSMISSION) {
     const line = document.createElement('p');
     $('transmission-lines').append(line);
-    await type(line, text, 34, wait, true);
+    const typing = type(line, text, speed, wait, !speaking);
+    follow(line);
+    await typing;
     if (!skipTyping) await wait(550);
   }
+  while (speaking && !skipTyping && !voice.paused && !voice.ended) await wait(150);
   $('open-order').hidden = false;
+  follow($('open-order'));
+}
+
+// Le message dépasse la hauteur de l'écran : on fait défiler pour garder la suite visible.
+function follow(element) {
+  element.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
 
 function showOrder() {
   currentRun++;
   sound.stopMusic();
+  voice.pause();
   const accepted = isAccepted() || acceptedNow;
-  $('accept').hidden = accepted;
   $('replay').hidden = !accepted;
   $('countdown').hidden = !accepted;
   $('caught').textContent = '';
   updateCountdown();
   showPanel('order');
+  preparePad(accepted);
   $('order-title').focus({ preventScroll: true });
 }
 
@@ -251,6 +346,14 @@ async function accept(wait) {
   acceptedNow = true;
   rememberAccepted();
   sound.start();
+  $('sign-controls').hidden = true;
+  $('pad-hint').hidden = true;
+  $('stamp').hidden = false;
+  $('stamp').classList.add('slam');
+  await wait(260);
+  sound.thud();
+  navigator.vibrate?.(80);
+  await wait(1900);
   sound.beep(660, 880, 1100, 1320);
   $('boot').replaceChildren();
   showPanel('boot');
@@ -279,9 +382,78 @@ function showFinalWord() {
   $('card-inside').focus({ preventScroll: true });
 }
 
+/* ---------- Signature ---------- */
+
+const pen = { length: 0, last: null, warned: false };
+
+function preparePad(accepted) {
+  const canvas = $('signature');
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = canvas.clientWidth * ratio; // vide aussi le dessin
+  canvas.height = canvas.clientHeight * ratio;
+  Object.assign(pen, { length: 0, last: null, warned: false });
+  const image = accepted ? signatureNow || savedSignature() : null;
+  if (image) $('signed').src = image;
+  $('signed').hidden = !image;
+  $('stamp').hidden = !accepted;
+  $('stamp').classList.remove('slam');
+  $('pad-hint').hidden = accepted;
+  $('sign-controls').hidden = accepted;
+  $('erase').hidden = true;
+  $('sign-note').textContent = '';
+}
+
+function penPoint(event) {
+  const box = $('signature').getBoundingClientRect();
+  return { x: event.clientX - box.left, y: event.clientY - box.top, scale: $('signature').width / box.width };
+}
+
+$('signature').addEventListener('pointerdown', (event) => {
+  if (acceptedNow || isAccepted()) return;
+  $('signature').setPointerCapture(event.pointerId);
+  pen.last = penPoint(event);
+  $('pad-hint').hidden = true;
+});
+$('signature').addEventListener('pointermove', (event) => {
+  if (!pen.last) return;
+  const point = penPoint(event);
+  const g = $('signature').getContext('2d');
+  g.strokeStyle = '#63ff63';
+  g.lineWidth = 3 * point.scale;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  g.moveTo(pen.last.x * point.scale, pen.last.y * point.scale);
+  g.lineTo(point.x * point.scale, point.y * point.scale);
+  g.stroke();
+  pen.length += Math.hypot(point.x - pen.last.x, point.y - pen.last.y);
+  pen.last = point;
+  $('erase').hidden = false;
+});
+for (const end of ['pointerup', 'pointercancel']) {
+  $('signature').addEventListener(end, () => { pen.last = null; });
+}
+
+function submitSignature() {
+  const signed = pen.length > 40;
+  if (!signed && !pen.warned) {
+    pen.warned = true;
+    sound.start();
+    sound.beep(220, 160);
+    $('sign-note').textContent = "Il manque votre signature, Agent J-M. Sinon, appuyez encore : l'agence signera pour vous.";
+    return;
+  }
+  if (signed) {
+    signatureNow = $('signature').toDataURL('image/png');
+    rememberSignature(signatureNow);
+  }
+  skipTyping = false;
+  play(accept);
+}
+
 /* ---------- Compte à rebours ---------- */
 
 let acceptedNow = false;
+let signatureNow = null;
 
 function updateCountdown() {
   const now = Date.now();
@@ -350,7 +522,13 @@ addEventListener('resize', () => { if (!$('card-scene').hidden) snow.resize(); }
 $('card-cover').addEventListener('click', () => play(openCard));
 $('transmission').addEventListener('click', () => { skipTyping = true; });
 $('open-order').addEventListener('click', () => { sound.beep(880, 1320); showOrder(); });
-$('accept').addEventListener('click', () => { skipTyping = false; play(accept); });
+$('answer').addEventListener('click', answerCall);
+$('refuse').addEventListener('click', () => {
+  if (refusedCalls >= CALL_BACKS.length) answerCall();
+  else play(refuseCall);
+});
+$('accept').addEventListener('click', submitSignature);
+$('erase').addEventListener('click', () => preparePad(false));
 $('to-word').addEventListener('click', showFinalWord);
 $('to-order').addEventListener('click', showOrder);
 $('restart').addEventListener('click', showCover);
