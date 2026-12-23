@@ -452,14 +452,18 @@ function submitSignature() {
 
 /* ---------- Compte à rebours ---------- */
 
-// iPhone ouvre directement le fichier .ics ; sur Android, le lien Google Agenda est plus simple.
+// iPhone ouvre directement le fichier .ics. Sur Android, on demande l'app Google Agenda,
+// et le navigateur prend le relais si elle n'est pas installée.
 if (/Android/i.test(navigator.userAgent)) {
-  $('calendar').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+  const event = new URLSearchParams({
     action: 'TEMPLATE',
     text: 'Mission K-02 : Entre hommes',
     dates: '20270109/20270110',
     details: 'Un corps en état de marche et un cerveau allumé.',
-  });
+  }).toString().replace(/\+/g, '%20');
+  const website = encodeURIComponent('https://calendar.google.com/calendar/render?' + event);
+  $('calendar').href = 'intent://www.google.com/calendar/event?' + event
+    + '#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=' + website + ';end';
 }
 
 let acceptedNow = false;
