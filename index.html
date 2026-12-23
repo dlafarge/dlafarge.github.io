@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#7d1a20" />
+  <title>Joyeux Noël</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f5a43' d='M16 2 26 15h-5l7 11H4l7-11H6z'/%3E%3Cpath fill='%23704525' d='M14 26h4v4h-4z'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Noms de fichiers différents de ceux de K-01, pour ne jamais retomber sur son cache. -->
+  <link rel="stylesheet" href="k02.css" />
+</head>
+<body data-scene="card">
+
+  <main class="card-scene" id="card-scene">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+    <div class="card" id="card">
+      <div class="card-inside" id="card-inside" tabindex="-1">
+        <p class="wish" id="wish"></p>
+        <div class="final-word" id="final-word" hidden>
+          <p>Papa,</p>
+          <p>Tu l'auras compris, on t'offre une super journée à passer entre hommes, avec ton fils adoré et ton gendre tout aussi adoré.</p>
+          <p>On s'occupe de tout, toi t'as juste à venir.</p>
+          <p>Joyeux Noël. On t'aime.</p>
+          <p class="signature">Dylan, Morgane et Julien</p>
+        </div>
+      </div>
+
+      <button class="card-cover" id="card-cover" type="button" aria-label="Joyeux Noël Papa. Ouvrir la carte">
+        <svg viewBox="0 0 340 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14304f" />
+              <stop offset="1" stop-color="#5f8fa8" />
+            </linearGradient>
+            <symbol id="fir" viewBox="0 0 80 130" overflow="visible">
+              <path fill="#5b3a22" d="M35 112h10v18H35z" />
+              <path fill="#174a39" d="M40 50 76 116H4z" />
+              <path fill="#1d5a45" d="M40 26 68 84H12z" />
+              <path fill="#246a52" d="M40 0 60 50H20z" />
+              <path fill="#f4f8fb" d="M40 0 51 28q-6-5-11 1-5-6-11-1zM20 67l8-16q7 9 12 1 6 8 12-1l8 16q-9-7-14 0-6-6-12 1-6-7-14-1z" />
+            </symbol>
+          </defs>
+          <rect width="340" height="480" fill="url(#sky)" />
+          <circle cx="272" cy="208" r="24" fill="#fbeec2" />
+          <g fill="#fff">
+            <circle cx="38" cy="40" r="1.6" /><circle cx="92" cy="196" r="1.4" /><circle cx="306" cy="52" r="1.8" />
+            <circle cx="170" cy="28" r="1.3" /><circle cx="30" cy="220" r="1.7" /><circle cx="196" cy="222" r="1.4" />
+            <circle cx="318" cy="150" r="1.4" /><circle cx="22" cy="126" r="1.3" />
+          </g>
+          <path fill="#a9c6d6" d="M0 330 70 268l46 38 62-62 70 66 40-28 52 44v144H0z" />
+          <path fill="#dbe8ef" d="M0 360q90-46 180-12t160-16v148H0z" />
+          <use href="#fir" x="6" y="268" width="62" height="101" />
+          <use href="#fir" x="282" y="258" width="60" height="98" />
+          <g>
+            <path fill="#6d3b28" d="M136 338h92v56h-92z" />
+            <path fill="#4f2a1d" d="M200 296h15v30h-15z" />
+            <path fill="#f7fafc" d="M182 288l66 54h-20l-46-36-46 36h-20z" />
+            <path fill="#7f4730" d="M182 306l44 34h-88z" />
+            <path fill="#ffd36b" d="M148 352h20v20h-20zM196 352h20v20h-20z" />
+            <path stroke="#4f2a1d" stroke-width="2" d="M158 352v20M148 362h20M206 352v20M196 362h20" />
+            <path fill="#9d2127" d="M174 362h16v32h-16z" />
+          </g>
+          <path fill="#f7fafc" d="M0 398q80-24 176-6t164-14v102H0z" />
+          <use href="#fir" x="28" y="300" width="92" height="150" />
+          <use href="#fir" x="246" y="314" width="78" height="127" />
+        </svg>
+        <span class="cover-title"><span>Joyeux Noël</span><span class="cover-name">Papa</span></span>
+      </button>
+    </div>
+
+    <p class="card-hint" id="card-hint">Touche la carte pour l'ouvrir</p>
+    <button class="card-link" id="to-order" type="button" hidden>Revoir l'ordre de mission</button>
+  </main>
+
+  <main class="terminal" id="terminal" hidden>
+    <section class="boot" id="boot" hidden></section>
+
+    <section class="transmission" id="transmission" hidden>
+      <div id="transmission-lines"></div>
+      <button class="action" id="open-order" type="button" hidden>Ouvrir l'ordre de mission</button>
+    </section>
+
+    <article class="order" id="order" hidden>
+      <header>
+        <p>Agence des opérations spéciales</p>
+        <h1 id="order-title" tabindex="-1">Mission K-02</h1>
+        <p class="codename">« Entre hommes »</p>
+      </header>
+
+      <div class="countdown" id="countdown" hidden>
+        <p id="countdown-label">Début de la mission dans</p>
+        <div class="digits" id="digits" role="timer">
+          <div><b id="d">0</b><span>jours</span></div>
+          <div><b id="h">00</b><span>heures</span></div>
+          <div><b id="m">00</b><span>min</span></div>
+          <div><b id="s">00</b><span>sec</span></div>
+        </div>
+      </div>
+
+      <dl>
+        <div>
+          <dt>Date</dt>
+          <dd class="date">Samedi 9 janvier 2027</dd>
+        </div>
+        <div>
+          <dt>Équipe</dt>
+          <dd>
+            <ul>
+              <li><strong>Agent J-M</strong>, vous-même</li>
+              <li><strong>Agent D</strong>, agent de liaison</li>
+              <li><strong>Julien « Zéro »</strong>, ancien suspect, désormais de notre côté. En principe.</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Objectifs</dt>
+          <dd>
+            Plusieurs activités.
+            <button class="redacted" id="redacted" type="button" aria-label="Classé secret. Tenter de lire">
+              <i></i><i></i><i></i><span>Classé secret</span>
+            </button>
+            <span class="caught" id="caught" role="status"></span>
+          </dd>
+        </div>
+        <div>
+          <dt>Aptitudes requises</dt>
+          <dd>Un corps en état de marche et un cerveau allumé. Les deux seront sollicités, parfois en même temps.</dd>
+        </div>
+        <div>
+          <dt>Consignes</dt>
+          <dd>Bloquez la journée. Le reste vous sera communiqué en temps voulu. Inutile d'interroger vos proches, ils ont été briefés.</dd>
+        </div>
+      </dl>
+
+      <button class="action" id="accept" type="button">J'accepte la mission</button>
+      <div class="replay" id="replay" hidden>
+        <button class="action" id="to-word" type="button">Relire le mot de Noël</button>
+        <button class="action quiet" id="restart" type="button">Revivre la transmission</button>
+      </div>
+    </article>
+  </main>
+
+  <noscript><p class="noscript">Joyeux Noël Papa ! Active JavaScript pour ouvrir ta carte.</p></noscript>
+  <script src="k02.js"></script>
+</body>
+</html>
